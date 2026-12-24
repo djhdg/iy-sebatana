@@ -70,7 +70,7 @@ function App() {
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileNav?'show':''}`}>
-      <div className="brand"><div className="brand-mark">IS</div><div><strong>iy sebatana</strong><span>PERSONAL COMMAND</span></div></div>
+      <div className="brand"><div className="brand-mark">M</div><div><strong>MOON</strong><span>PERSONAL COMMAND</span></div></div>
       <div className="side-label">WORKSPACE</div>
       <nav>{navItems.map(n=><button key={n.name} className={view===n.name?'nav-item active':'nav-item'} onClick={()=>{setView(n.name);setMobileNav(false);}}><span className="nav-icon">{n.icon}</span>{n.name}{n.name==='All Tasks'&&<span className="nav-count">{tasks.length}</span>}</button>)}</nav>
       <div className="side-label second">QUICK DATES</div>
@@ -81,7 +81,7 @@ function App() {
     </aside>
 
     <main className="main-area">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileNav(!mobileNav)}>☰</button><div className="breadcrumb">Workspace <span>/</span> <b>{view}</b></div><div className="top-actions"><div className="local-pill"><span/> LOCAL MODE</div><div className="avatar">IS</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileNav(!mobileNav)}>☰</button><div className="breadcrumb">Workspace <span>/</span> <b>{view}</b></div><div className="top-actions"><div className="local-pill"><span/> LOCAL MODE</div><div className="avatar">M</div></div></header>
       <div className="content">
         <section className="welcome-row"><div><div className="eyebrow"><span className="eyebrow-line"/> YOUR DAY, YOUR DIRECTION</div><h1>{view==='Overview'?'Good to see you.':view==='My Schedule'?'Your schedule.':'All your tasks.'}</h1><p className="subheading">{prettyDate(selectedDate)} <span className="sub-dot">•</span> Make today count, one task at a time.</p></div><button className="primary-btn" onClick={openNew}><span>＋</span> Add a task</button></section>
 
@@ -106,7 +106,7 @@ function App() {
 
         {view==='All Tasks' && <section className="panel full-panel"><div className="panel-heading"><div><div className="panel-kicker">YOUR PERSONAL WORKLOAD</div><h2>All tasks <span className="muted-count">{tasks.length}</span></h2></div><button className="primary-btn compact" onClick={openNew}>＋ Add a task</button></div><div className="toolbar"><div className="search-box"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search your tasks..."/></div><select value={filter} onChange={e=>setFilter(e.target.value)}><option>All</option>{priorities.map(p=><option key={p}>{p}</option>)}</select></div><div className="schedule-list">{tasks.filter(t=>(filter==='All'||t.priority===filter)&&t.title.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(t=><TaskRow key={t.id} task={t} onToggle={toggleTask} onEdit={openEdit} onDelete={deleteTask}/>)}</div></section>}
 
-        <footer className="footer"><span>© {new Date().getFullYear()} IY SEBATANA</span><span>BUILT FOR YOUR EVERY DAY <b>✦</b></span></footer>
+        <footer className="footer"><span>© {new Date().getFullYear()} MOON</span><span>BUILT FOR YOUR EVERY DAY <b>✦</b></span></footer>
       </div>
     </main>
     {modal&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(false);}}><form className="task-modal" onSubmit={saveTask}><div className="modal-head"><div><div className="panel-kicker">{editing?'REFINE YOUR PLAN':'MAKE IT HAPPEN'}</div><h2>{editing?'Edit task':'Create a task'}</h2></div><button type="button" className="close-btn" onClick={()=>setModal(false)}>×</button></div><label className="field-label">Task name<input autoFocus required maxLength="100" placeholder="What needs to get done?" value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label><div className="field-grid"><label className="field-label">Date<input type="date" required value={form.date} onChange={e=>setForm({...form,date:e.target.value})}/></label><label className="field-label">Category<select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>{categories.map(c=><option key={c}>{c}</option>)}</select></label><label className="field-label">Start time<input type="time" required value={form.start} onChange={e=>setForm({...form,start:e.target.value})}/></label><label className="field-label">End time<input type="time" required value={form.end} onChange={e=>setForm({...form,end:e.target.value})}/></label></div><label className="field-label">Priority<select value={form.priority} onChange={e=>setForm({...form,priority:e.target.value})}>{priorities.map(p=><option key={p}>{p}</option>)}</select></label><label className="field-label">Notes <span className="optional">(optional)</span><textarea rows="3" placeholder="Add a little detail..." value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})}/></label><div className="modal-actions"><button type="button" className="cancel-btn" onClick={()=>setModal(false)}>Cancel</button><button className="primary-btn" type="submit">{editing?'Save changes':'Create task'} <span>↗</span></button></div></form></div>}
